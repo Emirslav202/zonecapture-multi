@@ -1,0 +1,31 @@
+plugins {
+  id 'java'
+  id 'net.minecraftforge.gradle' version '6.0.+'
+}
+
+// Set a stable base name for the generated JAR. The `archivesBaseName`
+// property is deprecated in Gradle 8+, so use the `archivesName` property
+// provided by the base plugin instead【203530027959003†L76-L80】.
+base {
+  archivesName = 'zonecore'
+}
+
+minecraft {
+  mappings channel: 'official', version: '1.20.1'
+}
+
+dependencies {
+  minecraft 'net.minecraftforge:forge:1.20.1-47.2.0'
+}
+
+tasks.withType(Jar).configureEach {
+  manifest {
+    attributes([
+      'Specification-Title': 'Zone Core',
+      'Specification-Vendor': 'ZoneCapture',
+      'Implementation-Title': project.name,
+      'Implementation-Version': project.version,
+      'Implementation-Vendor': 'ZoneCapture'
+    ])
+  }
+}

@@ -1,0 +1,48 @@
+plugins {
+  id 'java'
+  id 'net.minecraftforge.gradle' version '6.0.+'
+}
+
+// Gradle 8+ deprecates the archivesBaseName property. Use the archivesName property on
+// the base plugin extension instead. See the Gradle upgrade guide for details.
+base {
+    archivesName = 'zonehud'
+}
+
+minecraft {
+  mappings channel: 'official', version: '1.20.1'
+}
+
+dependencies {
+  minecraft 'net.minecraftforge:forge:1.20.1-47.2.0'
+  // Depend on the core project so we can compile against its classes. The
+  // HUD uses ClientHooks from the core to receive snapshots and deltas.
+  implementation project(':core')
+}
+
+tasks.withType(Jar).configureEach {
+  manifest {
+    attributes([
+      'Specification-Title': 'Zone HUD',
+      'Specification-Vendor': 'ZoneCapture',
+      'Implementation-Title': project.name,
+      'Implementation-Version': project.version,
+      'Implementation-Vendor': 'ZoneCapture'
+    ])
+  }
+}
+
+
+// === PATCH: split-package fix BEGIN ===
+sourceSets {
+    main {
+        java {
+            exclude 'emirslav/zonecore/**'
+        }
+    }
+}
+
+tasks.withType(Jar).configureEach {
+    exclude('emirslav/zonecore/**')
+}
+// === PATCH: split-package fix END ===

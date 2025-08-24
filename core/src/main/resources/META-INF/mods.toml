@@ -1,0 +1,31 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+issueTrackerURL="https://example.invalid/zonecore/issues"
+
+[[mods]]
+modId="zonecore"
+version="${file.jarVersion}"
+displayName="Zone Core"
+displayURL="https://example.invalid/zonecore"
+credits="Generated from your plan"
+authors="ZoneCapture Team"
+description='''
+Server-side core for capture zones: data model, SavedData, networking, commands.
+'''
+
+[[dependencies.zonecore]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.zonecore]]
+modId="minecraft"
+mandatory=true
+ # Forge version ranges cannot have identical boundaries. Use a proper range like [1.20.1,1.21) to
+ # indicate compatibility with MC 1.20.1 up to (but not including) 1.21. See Forge documentation.
+versionRange="[1.20.1,1.21)"
+ordering="NONE"
+side="BOTH"
